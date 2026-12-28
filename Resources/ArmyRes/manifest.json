@@ -1,0 +1,20 @@
+{
+  "packed": true,
+  "version": 4,
+  "pakFiles": [
+    "pack_0.pak",
+    "pack_1.pak",
+    "pack_2.pak",
+    "pack_3.pak",
+    "pack_4.pak",
+    "pack_5.pak"
+  ],
+  "entryCount": 606,
+  "imageCount": 2089,
+  "partCount": 563,
+  "mapCount": 16,
+  "bigAtlasCount": 5,
+  "smallCount": 415,
+  "brickCount": 65,
+  "bgCount": 65
+}

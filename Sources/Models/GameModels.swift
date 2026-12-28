@@ -1,366 +1,361 @@
-import SwiftUI
+import Foundation
+import CoreGraphics
 
-enum PlanetType: Int, CaseIterable, Codable, Identifiable {
-    case earth = 0
-    case namek = 1
-    case saiyan = 2
+enum AppScreen: Equatable {
+    case charCreate
+    case mapSelect
+    case battle
+}
 
-    var id: Int { rawValue }
+enum GameMode: String, Codable, CaseIterable {
+    case vsBot
+    case training
 
-    var displayName: String {
+    var title: String {
         switch self {
-        case .earth: return "TRÁI ĐẤT"
-        case .namek: return "NAMEK"
-        case .saiyan: return "XAYDA"
-        }
-    }
-
-    var shortName: String {
-        switch self {
-        case .earth: return "Trái Đất"
-        case .namek: return "Namek"
-        case .saiyan: return "Xayda"
-        }
-    }
-
-    var starterHouseName: String {
-        switch self {
-        case .earth: return "Nhà ông Gohan"
-        case .namek: return "Nhà Moori"
-        case .saiyan: return "Nhà Paragus"
-        }
-    }
-
-    var starterVillageName: String {
-        switch self {
-        case .earth: return "Làng Aru"
-        case .namek: return "Làng Mori"
-        case .saiyan: return "Làng Kakarot"
-        }
-    }
-
-    var npcName: String {
-        switch self {
-        case .earth: return "Ông Gohan"
-        case .namek: return "Ông Moori"
-        case .saiyan: return "Ông Paragus"
-        }
-    }
-
-    var badgeColor: Color {
-        switch self {
-        case .earth: return Color(red: 0.16, green: 0.56, blue: 0.94)
-        case .namek: return Color(red: 0.22, green: 0.74, blue: 0.28)
-        case .saiyan: return Color(red: 0.84, green: 0.22, blue: 0.24)
-        }
-    }
-
-    var auraColor: Color {
-        switch self {
-        case .earth: return Color(red: 0.26, green: 0.72, blue: 1.0)
-        case .namek: return Color(red: 0.30, green: 0.90, blue: 0.42)
-        case .saiyan: return Color(red: 0.78, green: 0.32, blue: 0.96)
-        }
-    }
-
-    var defaultPlaceholderName: String {
-        switch self {
-        case .earth: return "gohan123"
-        case .namek: return "octieu123"
-        case .saiyan: return "cadic123"
-        }
-    }
-
-    var starterOutfitDescription: String {
-        switch self {
-        case .earth: return "Áo vải 3 lỗ, Quần vải đen"
-        case .namek: return "Áo sợi len, Quần sợi len"
-        case .saiyan: return "Áo vải thô, Quần vải thô"
-        }
-    }
-
-    var statRatings: StatRating {
-        switch self {
-        case .earth:
-            return StatRating(attack: 6, hp: 6, ki: 5, speed: 7, crit: 5)
-        case .namek:
-            return StatRating(attack: 4, hp: 7, ki: 7, speed: 4, crit: 5)
-        case .saiyan:
-            return StatRating(attack: 8, hp: 5, ki: 3, speed: 6, crit: 7)
-        }
-    }
-
-    var baseHP: Int {
-        switch self {
-        case .earth: return 200
-        case .namek: return 220
-        case .saiyan: return 180
-        }
-    }
-
-    var baseKI: Int {
-        switch self {
-        case .earth: return 100
-        case .namek: return 200
-        case .saiyan: return 100
-        }
-    }
-
-    var baseDamage: Int {
-        switch self {
-        case .earth: return 15
-        case .namek: return 12
-        case .saiyan: return 20
+        case .vsBot: return "ĐẤU BOT"
+        case .training: return "SÂN TẬP"
         }
     }
 }
 
-struct StatRating: Codable, Equatable {
-    let attack: Int
-    let hp: Int
-    let ki: Int
-    let speed: Int
-    let crit: Int
-}
-
-enum HairStyleID: String, CaseIterable, Codable, Identifiable {
-    case gohan
-    case krillin
-    case yamcha
-    case octieu
-    case piccolo
-    case kami
-    case cadic
-    case radic
-    case kakalot
+enum BotDifficulty: String, Codable, CaseIterable, Identifiable {
+    case easy
+    case normal
+    case hard
 
     var id: String { rawValue }
 
-    var displayName: String {
+    var label: String {
         switch self {
-        case .gohan: return "Gohan"
-        case .krillin: return "Krillin"
-        case .yamcha: return "Yamcha"
-        case .octieu: return "Ốc Tiêu"
-        case .piccolo: return "Piccolo"
-        case .kami: return "Kami"
-        case .cadic: return "Cadic"
-        case .radic: return "Radic"
-        case .kakalot: return "Kakalot"
+        case .easy: return "DỄ"
+        case .normal: return "VỪA"
+        case .hard: return "KHÓ"
         }
     }
 
-    var planet: PlanetType {
+    var scatterPct: Double {
         switch self {
-        case .gohan, .krillin, .yamcha: return .earth
-        case .octieu, .piccolo, .kami: return .namek
-        case .cadic, .radic, .kakalot: return .saiyan
+        case .easy: return 0.13
+        case .normal: return 0.06
+        case .hard: return 0.025
         }
-    }
-
-    var nroHeadPartID: Int {
-        switch self {
-        case .gohan: return 0
-        case .krillin: return 1
-        case .yamcha: return 2
-        case .octieu: return 3
-        case .piccolo: return 4
-        case .kami: return 5
-        case .cadic: return 6
-        case .radic: return 7
-        case .kakalot: return 8
-        }
-    }
-
-    static func styles(for planet: PlanetType) -> [HairStyleID] {
-        allCases.filter { $0.planet == planet }
     }
 }
 
-struct SkillTemplate: Identifiable, Codable, Equatable {
-    let id: String
-    let name: String
-    let subtitle: String
-    let symbol: String
-    let kiCost: Int
-    let colorHex: String
-}
-
-struct NROItem: Identifiable, Codable, Equatable {
+// Exact starter hairs from GameLogic.dll ($kfj::.cctor & $kfj::$TRn[0])
+struct StarterHair: Identifiable, Equatable {
     let id: Int
     let name: String
-    let category: String
-    let partID: Int
-    let statText: String
-    let requiredPower: Int
-    var quantity: Int
-    var isEquipped: Bool
+    let headPartId: Int
+
+    static let all: [StarterHair] = [
+        StarterHair(id: 0, name: "Tóc xanh", headPartId: 0),
+        StarterHair(id: 1, name: "Tóc đen", headPartId: 6),
+        StarterHair(id: 2, name: "Tóc cam", headPartId: 11),
+        StarterHair(id: 3, name: "Tóc lá cây", headPartId: 16),
+        StarterHair(id: 4, name: "Tóc xanh dạ", headPartId: 21)
+    ]
 }
 
-struct PlayerCharacter: Codable, Equatable {
+// Exact starter outfits from GameLogic.dll ($kfj::.cctor, $TRn[1,3,4,5], $DDJ)
+struct StarterOutfit: Identifiable, Equatable {
+    let id: Int
+    let name: String
+    let bodyPartId: Int
+    let legPartId: Int
+    let hatPartId: Int
+    let backPartId: Int
+    let bonusHP: Int
+    let bonusATK: Int
+    let bonusDEF: Int
+    let bonusLuck: Int
+    let bonusTeam: Int
+
+    static let all: [StarterOutfit] = [
+        StarterOutfit(id: 0, name: "SWAT",  bodyPartId: 8,  legPartId: 7,  hatPartId: 9,  backPartId: 10, bonusHP: 400, bonusATK: 0,  bonusDEF: 0,  bonusLuck: 0,  bonusTeam: 0),
+        StarterOutfit(id: 1, name: "SAS",   bodyPartId: 2,  legPartId: 1,  hatPartId: 3,  backPartId: 4,  bonusHP: 0,   bonusATK: 20, bonusDEF: 0,  bonusLuck: 0,  bonusTeam: 0),
+        StarterOutfit(id: 2, name: "SEAL",  bodyPartId: 17, legPartId: 18, hatPartId: 19, backPartId: 20, bonusHP: 0,   bonusATK: 0,  bonusDEF: 20, bonusLuck: 0,  bonusTeam: 0),
+        StarterOutfit(id: 3, name: "DELTA", bodyPartId: 22, legPartId: 23, hatPartId: 24, backPartId: 25, bonusHP: 0,   bonusATK: 0,  bonusDEF: 0,  bonusLuck: 40, bonusTeam: 0),
+        StarterOutfit(id: 4, name: "CYBER", bodyPartId: 12, legPartId: 13, hatPartId: 14, backPartId: 15, bonusHP: 0,   bonusATK: 0,  bonusDEF: 0,  bonusLuck: 0,  bonusTeam: 40)
+    ]
+
+    // Exact 6-slot display array matching $kfj::$DDJ + $LQZ + $ZkN in GameLogic.dll!
+    func statSlots(gun: StarterGun) -> [Int] {
+        return [
+            bonusHP,                       // 0: Heart (SWAT = 400)
+            bonusATK,                      // 1: Flame (SAS = 20)
+            bonusDEF + gun.dmgPerBullet,   // 2: Target (SEAL +20 + AT 280 = 300)
+            bonusLuck,                     // 3: Star (DELTA = 40)
+            bonusTeam,                     // 4: Shield (CYBER = 40)
+            gun.powerStat                  // 5: Power (AT 280, K98 250, MG42 350)
+        ]
+    }
+}
+
+// Exact starter guns from GameLogic.dll ($kfj::.cctor, $TRn[2], $LQZ, $ZkN, $YDB)
+struct StarterGun: Identifiable, Equatable {
+    let id: Int
+    let name: String
+    let gunPartId: Int
+    let bulletCount: Int
+    let dmgPerBullet: Int
+    let powerStat: Int
+    let craterRadius: Int
+    let windFactor: Double
+    let maxSpeed: Double
+    let accentHex: UInt32
+    let itemSpriteName: String
+
+    static let all: [StarterGun] = [
+        StarterGun(id: 0, name: "AT",   gunPartId: 57, bulletCount: 1, dmgPerBullet: 280, powerStat: 280, craterRadius: 30, windFactor: 1.0,  maxSpeed: 680, accentHex: 0xF8C040, itemSpriteName: "rocket2"),
+        StarterGun(id: 1, name: "K98",  gunPartId: 27, bulletCount: 2, dmgPerBullet: 125, powerStat: 250, craterRadius: 20, windFactor: 0.65, maxSpeed: 760, accentHex: 0x56D6F8, itemSpriteName: "bomb"),
+        StarterGun(id: 2, name: "MG42", gunPartId: 54, bulletCount: 3, dmgPerBullet: 70,  powerStat: 350, craterRadius: 16, windFactor: 0.85, maxSpeed: 730, accentHex: 0xF8525E, itemSpriteName: "specialbullet")
+    ]
+}
+
+enum WeaponKind: String, Codable, CaseIterable, Identifiable {
+    case primary
+    case rocket
+    case tazan
+    case lazer
+    case chicky
+
+    var id: String { rawValue }
+
+    func shortCode(primaryGun: StarterGun) -> String {
+        switch self {
+        case .primary: return primaryGun.name
+        case .rocket: return "RKT"
+        case .tazan: return "TZN"
+        case .lazer: return "LZR"
+        case .chicky: return "CHK"
+        }
+    }
+
+    func baseDamage(primaryGun: StarterGun) -> Int {
+        switch self {
+        case .primary: return primaryGun.dmgPerBullet
+        case .rocket: return 195
+        case .tazan: return 320
+        case .lazer: return 275
+        case .chicky: return 155
+        }
+    }
+
+    func craterRadius(primaryGun: StarterGun) -> Int {
+        switch self {
+        case .primary: return primaryGun.craterRadius
+        case .rocket: return 22
+        case .tazan: return 34
+        case .lazer: return 18
+        case .chicky: return 20
+        }
+    }
+
+    func windFactor(primaryGun: StarterGun) -> Double {
+        switch self {
+        case .primary: return primaryGun.windFactor
+        case .rocket: return 0.65
+        case .tazan: return 1.3
+        case .lazer: return 0.0
+        case .chicky: return 0.85
+        }
+    }
+
+    func maxSpeed(primaryGun: StarterGun) -> Double {
+        switch self {
+        case .primary: return primaryGun.maxSpeed
+        case .rocket: return 740
+        case .tazan: return 620
+        case .lazer: return 1100
+        case .chicky: return 650
+        }
+    }
+
+    func projectileCount(primaryGun: StarterGun) -> Int {
+        switch self {
+        case .primary: return primaryGun.bulletCount
+        case .rocket: return 2
+        default: return 1
+        }
+    }
+
+    func accentHex(primaryGun: StarterGun) -> UInt32 {
+        switch self {
+        case .primary: return primaryGun.accentHex
+        case .rocket: return 0xF8525E
+        case .tazan: return 0x40E894
+        case .lazer: return 0x56D6F8
+        case .chicky: return 0xFFD966
+        }
+    }
+
+    func itemSpriteName(primaryGun: StarterGun) -> String {
+        switch self {
+        case .primary: return primaryGun.itemSpriteName
+        case .rocket: return "rocket2"
+        case .tazan: return "daodat"
+        case .lazer: return "laser"
+        case .chicky: return "trungvang"
+        }
+    }
+}
+
+enum BattleItem: String, Codable, CaseIterable, Identifiable {
+    case heal
+    case doubleShot
+    case shield
+    case teleport
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .heal: return "HP+"
+        case .doubleShot: return "x2"
+        case .shield: return "KHIÊN"
+        case .teleport: return "BAY"
+        }
+    }
+
+    var initialCount: Int { 2 }
+
+    var accentHex: UInt32 {
+        switch self {
+        case .heal: return 0x40E894
+        case .doubleShot: return 0xF8525E
+        case .shield: return 0x56D6F8
+        case .teleport: return 0xF8C040
+        }
+    }
+}
+
+struct PlayerLoadout: Codable, Equatable {
+    var callsign: String = ""
+    var hairIndex: Int = 2      // Default: Tóc cam (matches original video)
+    var outfitIndex: Int = 0    // Default: SWAT
+    var gunIndex: Int = 0       // Default: AT
+    var selectedMapIndex: Int = 0
+    var botDifficulty: BotDifficulty = .normal
+    var wins: Int = 0
+    var matches: Int = 0
+
+    var displayName: String {
+        let trimmed = callsign.trimmingCharacters(in: .whitespacesAndNewlines)
+        return trimmed.isEmpty ? "CHIẾN BINH" : trimmed
+    }
+
+    var hair: StarterHair {
+        StarterHair.all[max(0, min(StarterHair.all.count - 1, hairIndex))]
+    }
+
+    var outfit: StarterOutfit {
+        StarterOutfit.all[max(0, min(StarterOutfit.all.count - 1, outfitIndex))]
+    }
+
+    var gun: StarterGun {
+        StarterGun.all[max(0, min(StarterGun.all.count - 1, gunIndex))]
+    }
+}
+
+struct MapChoice: Identifiable, Equatable {
+    let id: String
+    let name: String
+    let w: Int
+    let h: Int
+    let bgId: Int
+    let isOriginal: Bool
+    let originalIndex: Int?
+    let brickCount: Int
+    let hasRealBricks: Bool
+    let styleIndex: Int
+
+    static let fallbackMaps: [MapChoice] = [
+        MapChoice(id: "fb_0", name: "Cây cầu băng", w: 960, h: 600, bgId: 6, isOriginal: false, originalIndex: nil, brickCount: 0, hasRealBricks: false, styleIndex: 0),
+        MapChoice(id: "fb_1", name: "Đồi Cát", w: 1050, h: 640, bgId: 1, isOriginal: false, originalIndex: nil, brickCount: 0, hasRealBricks: false, styleIndex: 1),
+        MapChoice(id: "fb_2", name: "Căn Cứ Đêm", w: 1020, h: 640, bgId: 11, isOriginal: false, originalIndex: nil, brickCount: 0, hasRealBricks: false, styleIndex: 2)
+    ]
+}
+
+struct Fighter {
+    var isPlayer: Bool
     var name: String
-    var planet: PlanetType
-    var hair: HairStyleID
+    var x: Double
+    var y: Double
+    var vx: Double = 0
+    var vy: Double = 0
+    var facing: Int = 1
+    var aimAngleDeg: Double = 22
+    var grounded: Bool = false
+    var isMoving: Bool = false
+    var isAimingPose: Bool = true
     var hp: Int
     var maxHP: Int
-    var ki: Int
-    var maxKI: Int
-    var power: Int
-    var potential: Int
-    var gold: Int
-    var gems: Int
-    var questStep: Int
-    var inventory: [NROItem]
-    var chestItems: [NROItem]
+    var atkBonus: Int
+    var defense: Int
+    var luckBonus: Int
+    var shieldTurns: Int = 0
+    var primaryGun: StarterGun
+    var weapon: WeaponKind = .primary
+    var stamina: Double = 100
+    var walkPhase: Double = 0
+    var hitFlash: Double = 0
+    var recoil: Double = 0
+    var lastPower: Double = 0.52
+    var headPartId: Int
+    var bodyPartId: Int
+    var legPartId: Int
+    var backPartId: Int
+    var gunPartId: Int
+    var items: [BattleItem: Int]
+
+    var isAlive: Bool { hp > 0 }
 }
 
-enum ChibiActionState: Equatable {
-    case idle
-    case walk
-    case fly
-    case punch
-    case blast
+struct Projectile {
+    var ownerIsPlayer: Bool
+    var weapon: WeaponKind
+    var primaryGun: StarterGun
+    var isTeleport: Bool
+    var isEggChild: Bool
+    var x: Double
+    var y: Double
+    var vx: Double
+    var vy: Double
+    var age: Double = 0
+    var bounced: Bool = false
+    var didSplit: Bool = false
+    var trail: [CGPoint] = []
 }
 
-@MainActor
-final class GameStore: ObservableObject {
-    @Published var character: PlayerCharacter?
-    @Published var systemLogs: [String] = []
+struct Particle {
+    var x: Double
+    var y: Double
+    var vx: Double
+    var vy: Double
+    var life: Double
+    var maxLife: Double
+    var size: Double
+    var hex: UInt32
+    var gravity: Double
+}
 
-    private let saveKey = "nro_chibi_saved_character_v1"
+struct FloatingText {
+    var x: Double
+    var y: Double
+    var vy: Double
+    var text: String
+    var hex: UInt32
+    var life: Double
+    var maxLife: Double
+}
 
-    init() {
-        loadSavedCharacter()
-    }
-
-    func createCharacter(name: String, planet: PlanetType, hair: HairStyleID) {
-        let starterItems = StarterDatabase.starterInventory(for: planet)
-        let chestItems = StarterDatabase.starterChest(for: planet)
-        let newChar = PlayerCharacter(
-            name: name,
-            planet: planet,
-            hair: hair,
-            hp: planet.baseHP,
-            maxHP: planet.baseHP,
-            ki: planet.baseKI,
-            maxKI: planet.baseKI,
-            power: 2000,
-            potential: 2000,
-            gold: 500,
-            gems: 20,
-            questStep: 0,
-            inventory: starterItems,
-            chestItems: chestItems
-        )
-        character = newChar
-        systemLogs = [
-            "[Hệ thống]: Chào mừng \(name) vào thế giới Ngọc Rồng!",
-            "[Nhiệm vụ]: Hãy đến nói chuyện với \(planet.npcName) để nhận hướng dẫn."
-        ]
-        saveCharacter()
-    }
-
-    func appendLog(_ text: String) {
-        systemLogs.append(text)
-        if systemLogs.count > 20 {
-            systemLogs.removeFirst(systemLogs.count - 20)
-        }
-    }
-
-    func useSenzuBean() {
-        guard var char = character else { return }
-        if let idx = char.inventory.firstIndex(where: { $0.id == 13 && $0.quantity > 0 }) {
-            char.inventory[idx].quantity -= 1
-            char.hp = char.maxHP
-            char.ki = char.maxKI
-            character = char
-            appendLog("[Đậu thần]: Đã ăn Đậu thần cấp 1, hồi đầy HP & KI!")
-            saveCharacter()
-        } else {
-            appendLog("[Hệ thống]: Bạn đã hết Đậu thần, hãy thu hoạch ở cây đậu hoặc gặp \(char.planet.npcName).")
-        }
-    }
-
-    func advanceStarterQuest() {
-        guard var char = character else { return }
-        if char.questStep == 0 {
-            char.questStep = 1
-            char.power += 500
-            char.potential += 500
-            if let idx = char.inventory.firstIndex(where: { $0.id == 13 }) {
-                char.inventory[idx].quantity += 5
-            }
-            character = char
-            appendLog("[Nhiệm vụ]: Hoàn thành chào hỏi \(char.planet.npcName)! +500 SM, +500 TN, +5 Đậu thần.")
-            saveCharacter()
-        } else if char.questStep == 1 {
-            char.questStep = 2
-            char.power += 1000
-            char.potential += 1000
-            character = char
-            appendLog("[Nhiệm vụ]: Đã kiểm tra hành trang và rương đồ! Sẵn sàng ra \(char.planet.starterVillageName).")
-            saveCharacter()
-        }
-    }
-
-    func claimChestItem(at index: Int) {
-        guard var char = character, char.chestItems.indices.contains(index) else { return }
-        let item = char.chestItems.remove(at: index)
-        if let existing = char.inventory.firstIndex(where: { $0.id == item.id && item.category == "Vật phẩm" }) {
-            char.inventory[existing].quantity += item.quantity
-        } else {
-            char.inventory.append(item)
-        }
-        character = char
-        appendLog("[Rương đồ]: Đã lấy \(item.name) vào hành trang.")
-        saveCharacter()
-    }
-
-    func consumeKI(_ amount: Int) -> Bool {
-        guard var char = character else { return false }
-        guard char.ki >= amount else {
-            appendLog("[Hệ thống]: Không đủ KI để thi triển chiêu thức!")
-            return false
-        }
-        char.ki = max(0, char.ki - amount)
-        character = char
-        return true
-    }
-
-    func regenTick() {
-        guard var char = character else { return }
-        var changed = false
-        if char.ki < char.maxKI {
-            char.ki = min(char.maxKI, char.ki + 2)
-            changed = true
-        }
-        if char.hp < char.maxHP {
-            char.hp = min(char.maxHP, char.hp + 2)
-            changed = true
-        }
-        if changed {
-            character = char
-        }
-    }
-
-    func deleteSavedCharacter() {
-        character = nil
-        UserDefaults.standard.removeObject(forKey: saveKey)
-    }
-
-    func saveCharacter() {
-        guard let character else { return }
-        if let encoded = try? JSONEncoder().encode(character) {
-            UserDefaults.standard.set(encoded, forKey: saveKey)
-        }
-    }
-
-    private func loadSavedCharacter() {
-        guard let data = UserDefaults.standard.data(forKey: saveKey),
-              let decoded = try? JSONDecoder().decode(PlayerCharacter.self, from: data) else {
-            return
-        }
-        character = decoded
-        systemLogs = ["[Hệ thống]: Chào mừng \(decoded.name) trở lại \(decoded.planet.starterHouseName)!"]
-    }
+struct LaserBeamFX {
+    var x1: Double
+    var y1: Double
+    var x2: Double
+    var y2: Double
+    var life: Double
+    var maxLife: Double
 }
